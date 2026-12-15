@@ -11,6 +11,7 @@ load_dotenv()
 
 TOKEN = os.getenv("BOT_TOKEN")
 dp = Dispatcher()
+IMAGE = "https://img.magnific.com/premium-photo/young-beautiful-blonde-woman-wearing-casual-sweater-red-isolated-background-approving-doing-positive-gesture-with-hand-thumbs-up-smiling-happy-success-winner-gesture_839833-36508.jpg"
 
 
 @dp.message(CommandStart())
@@ -32,6 +33,11 @@ async def get_text(message: Message):
         await message.reply("Hi")
     elif text == "axmoq":
         await message.reply(f"sen axmoqsan {message.from_user.first_name}😡")
+
+
+@dp.message(F.photo)
+async def get_photo(message: Message):
+    await message.answer_photo(IMAGE, caption="Nice")
 
 
 async def main():
